@@ -30,6 +30,11 @@ playground.xcworkspace
 # .swiftpm
 
 .build/
+.swiftpm/
+DerivedData/
+
+# macOS
+.DS_Store
 
 # CocoaPods
 #
