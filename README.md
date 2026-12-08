@@ -2,7 +2,7 @@
 
 Odometry Replay compares a differential-drive robot’s estimated trajectory with a simulated reference. The map, error chart, and numeric readouts are meant to follow one playback time, like reviewing a video.
 
-The cross-platform math lives in the Swift package `Packages/OdometryCore`. It parses the trajectory CSV, looks up irregular timestamps, interpolates poses, and computes position and heading error. The iPad app will import this package. No ROS connection, account, or network is required.
+The cross-platform math lives in the Swift package `Packages/OdometryCore`. It parses the trajectory CSV, looks up irregular timestamps, interpolates poses, and computes position and heading error. The iPad app imports that package. No ROS connection, account, or network is required.
 
 ## Run the core on Windows
 
@@ -94,6 +94,8 @@ The straight section was commanded with equal wheel speeds, but the biased measu
 
 By the last sample, 22.800000 s, the drift has grown to 1.557674 m and −36.833363°.
 
-## iPad app
+## Open the iPad app
 
-The Xcode project is not in the repository yet. The next part adds an iPadOS 17 app that imports `OdometryCore`.
+On a Mac with Xcode 15 or later, open `OdometryReplay.xcodeproj` and select the scheme **OdometryReplay**. The target is iPadOS 17. Run it on an iPad simulator or a device.
+
+The bundled demo loads on launch and shows the run at 6.700 s, halfway through the first left turn. The map uses one fixed scale, with positive y up. The solid orange path is the estimate. The dashed blue path is the simulated reference. Faint strokes are the rest of the run, and the bright strokes are the path already traveled. The arrows are the two poses at that instant. The readouts beside or below the map use the same time: position error 0.248 m and heading error −11.56°.
