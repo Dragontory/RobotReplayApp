@@ -11,6 +11,9 @@
 		B10000000000000000000002 /* ReplayScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* ReplayScreen.swift */; };
 		B10000000000000000000003 /* TrajectoryMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* TrajectoryMapView.swift */; };
 		B10000000000000000000004 /* MapViewport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* MapViewport.swift */; };
+		B10000000000000000000007 /* ReplaySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000007 /* ReplaySession.swift */; };
+		B10000000000000000000008 /* PlaybackControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000008 /* PlaybackControls.swift */; };
+		B10000000000000000000009 /* ErrorChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000009 /* ErrorChartView.swift */; };
 		B10000000000000000000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000005 /* Assets.xcassets */; };
 		B10000000000000000000006 /* OdometryCore in Frameworks */ = {isa = PBXBuildFile; productRef = AB0000000000000000000002 /* OdometryCore */; };
 /* End PBXBuildFile section */
@@ -20,6 +23,9 @@
 		A10000000000000000000002 /* ReplayScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplayScreen.swift; sourceTree = "<group>"; };
 		A10000000000000000000003 /* TrajectoryMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrajectoryMapView.swift; sourceTree = "<group>"; };
 		A10000000000000000000004 /* MapViewport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViewport.swift; sourceTree = "<group>"; };
+		A10000000000000000000007 /* ReplaySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplaySession.swift; sourceTree = "<group>"; };
+		A10000000000000000000008 /* PlaybackControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackControls.swift; sourceTree = "<group>"; };
+		A10000000000000000000009 /* ErrorChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorChartView.swift; sourceTree = "<group>"; };
 		A10000000000000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A10000000000000000000006 /* OdometryReplay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OdometryReplay.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -59,6 +65,9 @@
 				A10000000000000000000002 /* ReplayScreen.swift */,
 				A10000000000000000000003 /* TrajectoryMapView.swift */,
 				A10000000000000000000004 /* MapViewport.swift */,
+				A10000000000000000000007 /* ReplaySession.swift */,
+				A10000000000000000000008 /* PlaybackControls.swift */,
+				A10000000000000000000009 /* ErrorChartView.swift */,
 				A10000000000000000000005 /* Assets.xcassets */,
 			);
 			path = OdometryReplay;
@@ -143,6 +152,9 @@
 				B10000000000000000000002 /* ReplayScreen.swift in Sources */,
 				B10000000000000000000003 /* TrajectoryMapView.swift in Sources */,
 				B10000000000000000000004 /* MapViewport.swift in Sources */,
+				B10000000000000000000007 /* ReplaySession.swift in Sources */,
+				B10000000000000000000008 /* PlaybackControls.swift in Sources */,
+				B10000000000000000000009 /* ErrorChartView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

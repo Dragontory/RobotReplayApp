@@ -11,29 +11,35 @@ struct OdometryReplayApp: App {
 }
 
 struct RootView: View {
-    private let loaded: Result<[TrajectorySample], Error>
+    @State private var session: ReplaySession?
+    private let loadError: String?
 
     init() {
-        loaded = Result { try SampleRun.load() }
-    }
-
-    var body: some View {
-        switch loaded {
-        case .success(let samples) where samples.isEmpty:
-            missingRun("The demo run has a header but no samples.")
-        case .success(let samples):
-            ReplayScreen(samples: samples)
-        case .failure(let error):
-            missingRun(error.localizedDescription)
+        do {
+            let samples = try SampleRun.load()
+            if samples.isEmpty {
+                loadError = "The demo run has a header but no samples."
+                _session = State(initialValue: nil)
+            } else {
+                loadError = nil
+                _session = State(initialValue: ReplaySession(samples: samples, sourceName: "Demo run"))
+            }
+        } catch {
+            loadError = String(describing: error)
+            _session = State(initialValue: nil)
         }
     }
 
-    private func missingRun(_ message: String) -> some View {
-        ContentUnavailableView(
-            "Demo run unavailable",
-            systemImage: "map",
-            description: Text(message)
-        )
+    var body: some View {
+        if let session {
+            ReplayScreen(session: session)
+        } else {
+            ContentUnavailableView(
+                "Demo run unavailable",
+                systemImage: "map",
+                description: Text(loadError ?? "The bundled sample run could not be loaded.")
+            )
+        }
     }
 }
 

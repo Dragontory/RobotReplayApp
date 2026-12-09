@@ -100,3 +100,27 @@ public enum PoseInterpolation {
         )
     }
 }
+
+public struct PlaybackStep: Equatable, Sendable {
+    public var timeSeconds: Double
+    public var reachedEnd: Bool
+
+    public init(timeSeconds: Double, reachedEnd: Bool) {
+        self.timeSeconds = timeSeconds
+        self.reachedEnd = reachedEnd
+    }
+}
+
+public enum PlaybackTiming {
+    /// Moves playback forward by wall-clock `elapsedSeconds` multiplied by `speed`.
+    ///
+    /// The result is a timestamp in the same clock as the CSV, so irregular sample
+    /// spacing stays correct. Reaching `end` clamps there and reports that playback should stop.
+    public static func advance(time: Double, elapsedSeconds: Double, speed: Double, end: Double) -> PlaybackStep {
+        let next = time + elapsedSeconds * speed
+        if next >= end {
+            return PlaybackStep(timeSeconds: end, reachedEnd: true)
+        }
+        return PlaybackStep(timeSeconds: next, reachedEnd: false)
+    }
+}

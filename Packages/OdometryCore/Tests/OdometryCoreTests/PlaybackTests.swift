@@ -66,6 +66,20 @@ final class PlaybackTests: XCTestCase {
         XCTAssertEqual(finished.yawDegrees, -170, accuracy: 1e-6)
     }
 
+    func testPlaybackAdvancesByElapsedTimeAndSpeed() {
+        let normal = PlaybackTiming.advance(time: 1.0, elapsedSeconds: 0.4, speed: 0.5, end: 22.8)
+        XCTAssertEqual(normal.timeSeconds, 1.2, accuracy: 1e-12)
+        XCTAssertFalse(normal.reachedEnd)
+
+        let fast = PlaybackTiming.advance(time: 6.5, elapsedSeconds: 0.1, speed: 2, end: 22.8)
+        XCTAssertEqual(fast.timeSeconds, 6.7, accuracy: 1e-12)
+        XCTAssertFalse(fast.reachedEnd)
+
+        let finished = PlaybackTiming.advance(time: 22.6, elapsedSeconds: 0.5, speed: 1, end: 22.8)
+        XCTAssertEqual(finished.timeSeconds, 22.8, accuracy: 1e-12)
+        XCTAssertTrue(finished.reachedEnd)
+    }
+
     private func irregularSamples() -> [TrajectorySample] {
         [0.0, 0.1, 0.5, 2.0].map { make(time: $0, estimatedX: $0, referenceX: $0) }
     }

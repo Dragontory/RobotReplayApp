@@ -3,68 +3,83 @@ import OdometryCore
 import SwiftUI
 
 struct ReplayScreen: View {
-    let samples: [TrajectorySample]
-    /// Selected instant shared by the map and the numeric readouts.
-    private let playbackTime = 6.7
+    @Bindable var session: ReplaySession
+    @State private var showImporter = false
 
     var body: some View {
         GeometryReader { proxy in
             let landscape = proxy.size.width > proxy.size.height
-            if landscape {
-                HStack(spacing: 0) {
-                    map
-                    Divider()
-                    readoutColumn
-                        .frame(width: min(300, proxy.size.width * 0.34))
+            Group {
+                if landscape {
+                    HStack(spacing: 0) {
+                        map
+                        Divider()
+                        panel.frame(width: min(380, proxy.size.width * 0.38))
+                    }
+                } else {
+                    VStack(spacing: 0) {
+                        map
+                        Divider()
+                        panel.frame(maxHeight: proxy.size.height * 0.42)
+                    }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                VStack(spacing: 0) {
-                    map
-                    Divider()
-                    readoutRow
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .animation(nil, value: session.playbackTime)
         }
         .background(Color(uiColor: .systemGroupedBackground))
+        .background {
+            playbackClock.allowsHitTesting(false)
+        }
+        .fileImporter(
+            isPresented: $showImporter,
+            allowedContentTypes: ReplaySession.csvTypes,
+            allowsMultipleSelection: false
+        ) { (result: Result<[URL], Error>) in
+            switch result {
+            case .success(let urls):
+                if let url = urls.first {
+                    session.importFile(at: url)
+                }
+            case .failure(let error):
+                if error.isUserCancellation { return }
+                session.importError = error.localizedDescription
+            }
+        }
+        .alert(
+            "Couldn't load the run",
+            isPresented: Binding(
+                get: { session.importError != nil },
+                set: { if !$0 { session.importError = nil } }
+            )
+        ) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(session.importError ?? "")
+        }
     }
 
     private var map: some View {
-        TrajectoryMapView(samples: samples, playbackTime: playbackTime)
+        TrajectoryMapView(samples: session.samples, playbackTime: session.playbackTime)
             .padding(16)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    private var readoutColumn: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            title
-            timeReadout
-            if let state = currentState {
-                positionReadout(state)
-                headingReadout(state)
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(20)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Color(uiColor: .systemBackground))
-    }
-
-    private var readoutRow: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            title
-            HStack(alignment: .top, spacing: 24) {
-                timeReadout
-                if let state = currentState {
+    private var panel: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                title
+                PlaybackControls(session: session)
+                if let state = session.currentState {
                     positionReadout(state)
                     headingReadout(state)
                 }
+                ErrorChartView(session: session)
+                importButtons
             }
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 14)
-        .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(uiColor: .systemBackground))
     }
 
@@ -72,23 +87,37 @@ struct ReplayScreen: View {
         VStack(alignment: .leading, spacing: 2) {
             Text("Odometry Replay")
                 .font(.title2.weight(.semibold))
-            Text("Demo run")
+            Text(session.sourceName)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+                .lineLimit(1)
         }
         .accessibilityElement(children: .combine)
     }
 
-    private var timeReadout: some View {
-        readout(
-            "Time",
-            String(format: "%.3f s", playbackTime),
-            accessibility: "Time \(String(format: "%.3f", playbackTime)) seconds"
-        )
+    private var importButtons: some View {
+        HStack(spacing: 12) {
+            Button("Load Demo") {
+                session.loadDemo()
+            }
+            .accessibilityLabel("Load Demo")
+
+            Button("Import CSV") {
+                showImporter = true
+            }
+            .accessibilityLabel("Import CSV")
+        }
+        .buttonStyle(.bordered)
     }
 
-    private var currentState: TrajectorySample? {
-        PoseInterpolation.state(in: samples, at: playbackTime)
+    private var playbackClock: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !session.isPlaying)) { timeline in
+            Color.clear
+                .onChange(of: timeline.date) { _, date in
+                    session.tick(at: date)
+                }
+        }
+        .accessibilityHidden(true)
     }
 
     private func positionReadout(_ state: TrajectorySample) -> some View {
@@ -117,5 +146,12 @@ struct ReplayScreen: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibility)
+    }
+}
+
+private extension Error {
+    var isUserCancellation: Bool {
+        let nsError = self as NSError
+        return nsError.domain == NSCocoaErrorDomain && nsError.code == NSUserCancelledError
     }
 }

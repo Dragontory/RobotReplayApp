@@ -98,4 +98,12 @@ By the last sample, 22.800000 s, the drift has grown to 1.557674 m and −36.833
 
 On a Mac with Xcode 15 or later, open `OdometryReplay.xcodeproj` and select the scheme **OdometryReplay**. The target is iPadOS 17. Run it on an iPad simulator or a device.
 
-The bundled demo loads on launch and shows the run at 6.700 s, halfway through the first left turn. The map uses one fixed scale, with positive y up. The solid orange path is the estimate. The dashed blue path is the simulated reference. Faint strokes are the rest of the run, and the bright strokes are the path already traveled. The arrows are the two poses at that instant. The readouts beside or below the map use the same time: position error 0.248 m and heading error −11.56°.
+The bundled demo loads on launch, paused at 0 s. Press Play, or drag the timeline slider. The map, the chart cursor, and the numeric readouts share that time. Playback follows the CSV timestamps, so irregular samples stay at the right speed. Speeds are 0.5×, 1×, and 2×. Scrubbing the slider or the chart pauses playback. Playback stops on the last sample. Restart returns to the first sample.
+
+The map uses one fixed scale, with positive y up. The solid orange path is the estimate. The dashed blue path is the simulated reference. Faint strokes are the rest of the run, and the bright strokes are the path already traveled. The arrows are the estimated and reference poses at the selected instant.
+
+The chart plots either position error in meters or signed heading error in degrees. Switch it with the Position / Heading control. The vertical line is the selected time.
+
+To inspect the first left turn, scrub to **6.700 s**. Position error is 0.248 m and heading error is −11.56°.
+
+**Import CSV** opens a file using the same columns as the demo. A bad file shows the row number and leaves the current run loaded. **Load Demo** returns to `sample_run.csv`.
